@@ -19,3 +19,10 @@ async def custom_handler(request: Request, exc: CustomExceptionA | CustomExcepti
 async def global_handler(request: Request, exc: Exception):
     log_error(request, exc, 500)
     return error_response(500, "InternalServerError", "Internal Server Error")
+
+
+async def validation_handler(request: Request, exc):
+    log_error(request, exc, 422)
+    errors = [{"field": ".".join(map(str, err["loc"])), "message": err["msg"],
+               "type": err["type"]} for err in exc.errors()]
+    return error_response(422, "ValidationError", "Request validation failed", errors)
