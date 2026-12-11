@@ -2,16 +2,18 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Request
 
+from starlette.exceptions import HTTPException
 from fastapi.exceptions import RequestValidationError
 
 from app.config import settings
 from app.exceptions import CustomExceptionA, CustomExceptionB
-from app.handlers import custom_handler, global_handler, validation_handler
+from app.handlers import custom_handler, global_handler, http_handler, validation_handler
 from app.logging_config import setup_logging
 from app.routers import test_router, users_router
 
 setup_logging()
 app = FastAPI(title=settings.app_name)
+app.add_exception_handler(HTTPException, http_handler)
 app.add_exception_handler(Exception, global_handler)
 app.add_exception_handler(RequestValidationError, validation_handler)
 app.include_router(test_router)

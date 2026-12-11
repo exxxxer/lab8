@@ -28,3 +28,8 @@ async def validation_handler(request: Request, exc):
                "code": err["type"]} for err in exc.errors()]
     problem = ProblemDetails(instance=request.url.path, errors=errors)
     return JSONResponse(problem.model_dump(), status_code=422, media_type="application/problem+json")
+
+
+async def http_handler(request: Request, exc):
+    log_error(request, exc, exc.status_code)
+    return error_response(exc.status_code, "HTTPException", str(exc.detail), headers=exc.headers)
