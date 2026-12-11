@@ -1,0 +1,11 @@
+[project]
+name = "filipishin-ee-error-handling"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "loguru",
+    "pydantic",
+    "pydantic-settings",
+    "uvicorn",
+]
