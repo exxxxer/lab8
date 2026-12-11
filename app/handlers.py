@@ -18,7 +18,8 @@ async def custom_handler(request: Request, exc: CustomExceptionA | CustomExcepti
 
 async def global_handler(request: Request, exc: Exception):
     log_error(request, exc, 500)
-    return error_response(500, "InternalServerError", "Internal Server Error")
+    return error_response(500, "InternalServerError", "Internal Server Error",
+                          headers={"X-Request-ID": request.state.request_id})
 
 
 async def validation_handler(request: Request, exc):

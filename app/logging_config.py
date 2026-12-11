@@ -1,7 +1,6 @@
 import json
 import sys
 import traceback
-from uuid import uuid4
 
 from fastapi import Request
 from loguru import logger
@@ -46,7 +45,7 @@ def safe_body(data):
 
 
 def context(request: Request, status, body=None):
-    return dict(request_id=request.headers.get("X-Request-ID") or str(uuid4()),
+    return dict(request_id=request.state.request_id,
                 method=request.method, path=request.url.path,
                 client_host=request.client.host if request.client else None,
                 client_port=request.client.port if request.client else None,
