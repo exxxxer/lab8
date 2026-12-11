@@ -316,9 +316,7 @@ uv run python -m pytest -q
 
 В `app/logging_config.py` задан размер журнала `MAX_LOG_BYTES = 10_000_000`. Функция `rotate_log()` проверяет изменение даты и достижение предельного размера; в `setup_logging()` она подключена через `rotation=rotate_log`. Архивы сохраняются с расширением `.gz`, срок хранения — 7 дней.
 
-![Рисунок 16 — Функция rotate_log()](screenshots/05_rotation.png)
-
-![Рисунок 17 — Подключение rotation=rotate_log в Loguru](screenshots/05_rotation_setup.png)
+![Рисунок 16 — Функция rotate_log() и setup_logging](screenshots/05_rotation.png)
 
 Для отдельной проверки тестов ротации используется:
 
