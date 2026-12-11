@@ -1,6 +1,8 @@
 import json
 import sys
 import traceback
+from datetime import datetime
+from os import fstat
 
 from fastapi import Request
 from loguru import logger
@@ -20,12 +22,23 @@ def mask(value):
     return value
 
 
+MAX_LOG_BYTES = 10_000_000
+
+
+def rotate_log(message, file):
+    stat = fstat(file.fileno())
+    previous_day = datetime.fromtimestamp(stat.st_mtime).date()
+    today = message.record["time"].date()
+    return (stat.st_size > 0 and
+            (previous_day < today or stat.st_size + len(message.encode("utf-8")) >= MAX_LOG_BYTES))
+
+
 def setup_logging():
     logger.remove()
     logger.add(sys.stdout, level=settings.log_level, format="{time} | {level} | {message} {extra}",
                diagnose=False)
     logger.add(settings.log_file, level="ERROR", serialize=True, encoding="utf-8",
-               rotation="1 day", retention="7 days", compression="gz", diagnose=False)
+               rotation=rotate_log, retention="7 days", compression="gz", diagnose=False)
 
 
 def safe_body(data):
