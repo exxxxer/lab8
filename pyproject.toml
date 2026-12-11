@@ -14,3 +14,9 @@ dependencies = [
 [tool.uv]
 find-links = ['wheels']
 
+[dependency-groups]
+dev = [
+    "httpx",
+    "pytest",
+]
+
